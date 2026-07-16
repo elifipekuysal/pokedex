@@ -1,0 +1,55 @@
+name: Issue Triage
+
+on:
+  issues:
+    types: [opened]
+
+# Queue triage runs per-issue instead of cancelling an in-progress one.
+concurrency:
+  group: issue-triage-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+permissions:
+  issues: write
+  contents: read
+
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    steps:
+      # Skip if this issue was already triaged (hidden marker in a prior comment).
+      - name: Check for existing triage
+        id: idempotency
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          MARKER='<!-- claude-triage-v1 -->'
+          COMMENTS=$(gh api "repos/${REPO}/issues/${ISSUE_NUMBER}/comments" --jq '.[].body')
+          if printf '%s' "$COMMENTS" | grep -qF "$MARKER"; then
+            echo "Triage marker found; skipping duplicate triage run."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Triage issue with Claude
+        if: steps.idempotency.outputs.skip != 'true'
+        uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          allowed_tools: github
+          prompt: |
+            Read the title and body of issue #${{ github.event.issue.number }}
+            in this repository.
+
+            1. Assign the most appropriate label(s) from the repository's
+               existing labels (e.g. bug, feature, enhancement, documentation).
+               If none of the existing labels fit well, skip labeling rather
+               than creating new labels.
+            2. Post one brief comment on the issue containing:
+               - The label(s) you assigned (or that none fit).
+               - A short initial assessment (1-3 sentences).
+               - The exact hidden marker `<!-- claude-triage-v1 -->` on its
+                 own line, so this issue is not triaged again.
