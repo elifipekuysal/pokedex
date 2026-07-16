@@ -10,6 +10,24 @@ function idFromSpeciesUrl(url) {
   return match ? Number(match[1]) : null
 }
 
+function mapPokemonListItem(detail) {
+  const statsByKey = Object.fromEntries(detail.stats.map((s) => [s.stat.name, s.base_stat]))
+  return {
+    id: detail.id,
+    name: detail.name,
+    sprite:
+      detail.sprites?.other?.['official-artwork']?.front_default ??
+      detail.sprites?.front_default ??
+      null,
+    types: detail.types
+      .sort((a, b) => a.slot - b.slot)
+      .map((t) => t.type.name),
+    abilities: detail.abilities.map((a) => a.ability.name),
+    stats: statsByKey,
+    statTotal: Object.values(statsByKey).reduce((sum, value) => sum + value, 0),
+  }
+}
+
 export async function fetchPokemonPage(limit, offset) {
   const listRes = await fetch(`${BASE_URL}/pokemon?limit=${limit}&offset=${offset}`)
   if (!listRes.ok) {
@@ -25,17 +43,7 @@ export async function fetchPokemonPage(limit, offset) {
         throw new Error(`Failed to fetch details for ${entry.name} (${detailRes.status})`)
       }
       const detail = await detailRes.json()
-      return {
-        id: detail.id,
-        name: detail.name,
-        sprite:
-          detail.sprites?.other?.['official-artwork']?.front_default ??
-          detail.sprites?.front_default ??
-          null,
-        types: detail.types
-          .sort((a, b) => a.slot - b.slot)
-          .map((t) => t.type.name),
-      }
+      return mapPokemonListItem(detail)
     })
   )
 
@@ -44,6 +52,105 @@ export async function fetchPokemonPage(limit, offset) {
     total: listData.count,
   }
 }
+
+export async function fetchPokemonById(id) {
+  const res = await fetch(`${BASE_URL}/pokemon/${id}`)
+  if (!res.ok) return null
+  const detail = await res.json()
+  return mapPokemonListItem(detail)
+}
+
+export async function fetchPokemonByIds(ids) {
+  const results = await Promise.all(ids.map((id) => fetchPokemonById(id)))
+  return results.filter(Boolean)
+}
+
+export async function fetchAllPokemonIndex() {
+  const res = await fetch(`${BASE_URL}/pokemon?limit=2000`)
+  if (!res.ok) {
+    throw new Error(`Failed to fetch Pokémon index (${res.status})`)
+  }
+  const data = await res.json()
+  return data.results
+    .map((entry) => ({ id: idFromUrl(entry.url), name: entry.name }))
+    .filter((entry) => entry.id !== null)
+}
+
+export async function fetchTypeMemberIds(typeName) {
+  const res = await fetch(`${BASE_URL}/type/${typeName}`)
+  if (!res.ok) {
+    throw new Error(`Failed to fetch type ${typeName} (${res.status})`)
+  }
+  const data = await res.json()
+  return new Set(
+    data.pokemon
+      .map((entry) => idFromUrl(entry.pokemon.url))
+      .filter((id) => id !== null)
+  )
+}
+
+export async function fetchGenerationMemberIds(generationId) {
+  const res = await fetch(`${BASE_URL}/generation/${generationId}`)
+  if (!res.ok) {
+    throw new Error(`Failed to fetch generation ${generationId} (${res.status})`)
+  }
+  const data = await res.json()
+  return new Set(
+    data.pokemon_species
+      .map((entry) => idFromSpeciesUrl(entry.url))
+      .filter((id) => id !== null)
+  )
+}
+
+export async function fetchAbilityMemberIds(abilityName) {
+  const res = await fetch(`${BASE_URL}/ability/${abilityName}`)
+  if (!res.ok) {
+    throw new Error(`Failed to fetch ability ${abilityName} (${res.status})`)
+  }
+  const data = await res.json()
+  return new Set(
+    data.pokemon
+      .map((entry) => idFromUrl(entry.pokemon.url))
+      .filter((id) => id !== null)
+  )
+}
+
+export async function fetchAbilityList() {
+  const res = await fetch(`${BASE_URL}/ability?limit=400`)
+  if (!res.ok) {
+    throw new Error(`Failed to fetch ability list (${res.status})`)
+  }
+  const data = await res.json()
+  return data.results.map((entry) => entry.name).sort()
+}
+
+export const POKEMON_TYPES = [
+  'normal', 'fire', 'water', 'electric', 'grass', 'ice', 'fighting', 'poison',
+  'ground', 'flying', 'psychic', 'bug', 'rock', 'ghost', 'dragon', 'dark',
+  'steel', 'fairy',
+]
+
+export const GENERATIONS = [
+  { id: 1, label: 'Generation I' },
+  { id: 2, label: 'Generation II' },
+  { id: 3, label: 'Generation III' },
+  { id: 4, label: 'Generation IV' },
+  { id: 5, label: 'Generation V' },
+  { id: 6, label: 'Generation VI' },
+  { id: 7, label: 'Generation VII' },
+  { id: 8, label: 'Generation VIII' },
+  { id: 9, label: 'Generation IX' },
+]
+
+export const STAT_FIELDS = [
+  { key: 'hp', label: 'HP' },
+  { key: 'attack', label: 'Attack' },
+  { key: 'defense', label: 'Defense' },
+  { key: 'special-attack', label: 'Sp. Atk' },
+  { key: 'special-defense', label: 'Sp. Def' },
+  { key: 'speed', label: 'Speed' },
+  { key: 'total', label: 'Total' },
+]
 
 const STAT_LABELS = {
   hp: 'HP',
