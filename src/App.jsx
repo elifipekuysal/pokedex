@@ -1,9 +1,14 @@
+import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import Home from './pages/Home.jsx'
+import PokemonDetail from './pages/PokemonDetail.jsx'
+
 export default function App() {
   return (
-    <main className="app">
-      <h1>Pokédex</h1>
-      <p>Welcome! This is a placeholder page.</p>
-      <p>Pokémon data will be loaded from the PokéAPI (pokeapi.co).</p>
-    </main>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/pokemon/:id" element={<PokemonDetail />} />
+      </Routes>
+    </BrowserRouter>
   )
 }
