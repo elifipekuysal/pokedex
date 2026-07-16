@@ -39,3 +39,41 @@ export async function fetchPokemonPage(limit, offset) {
     total: listData.count,
   }
 }
+
+const STAT_LABELS = {
+  hp: 'HP',
+  attack: 'Attack',
+  defense: 'Defense',
+  'special-attack': 'Sp. Atk',
+  'special-defense': 'Sp. Def',
+  speed: 'Speed',
+}
+
+export async function fetchPokemonDetail(idOrName) {
+  const res = await fetch(`${BASE_URL}/pokemon/${idOrName}`)
+  if (!res.ok) {
+    throw new Error(`Failed to fetch Pokémon ${idOrName} (${res.status})`)
+  }
+  const detail = await res.json()
+
+  return {
+    id: detail.id,
+    name: detail.name,
+    sprite:
+      detail.sprites?.other?.['official-artwork']?.front_default ??
+      detail.sprites?.front_default ??
+      null,
+    types: detail.types
+      .sort((a, b) => a.slot - b.slot)
+      .map((t) => t.type.name),
+    height: detail.height / 10,
+    weight: detail.weight / 10,
+    abilities: detail.abilities
+      .sort((a, b) => a.slot - b.slot)
+      .map((a) => ({ name: a.ability.name, isHidden: a.is_hidden })),
+    stats: detail.stats.map((s) => ({
+      name: STAT_LABELS[s.stat.name] ?? s.stat.name,
+      value: s.base_stat,
+    })),
+  }
+}
