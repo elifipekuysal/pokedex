@@ -33,6 +33,130 @@ body {
   color: #b00020;
 }
 
+.pokedex-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  justify-content: center;
+  text-align: left;
+  margin-top: 1.5rem;
+  padding: 1.25rem;
+  border: 1px solid rgba(128, 128, 128, 0.3);
+  border-radius: 1rem;
+  background: rgba(128, 128, 128, 0.05);
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  border: none;
+  margin: 0;
+  padding: 0;
+  min-width: 12rem;
+}
+
+.filter-group-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.7;
+  padding: 0;
+}
+
+.filter-group select {
+  padding: 0.4rem 0.6rem;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(128, 128, 128, 0.4);
+  background: transparent;
+  color: inherit;
+  text-transform: capitalize;
+}
+
+.filter-type-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.filter-type-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.75rem;
+  text-transform: capitalize;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid rgba(128, 128, 128, 0.4);
+  cursor: pointer;
+  user-select: none;
+}
+
+.filter-type-chip input {
+  margin: 0;
+}
+
+.filter-type-chip.active {
+  background: #4f83cc;
+  border-color: #4f83cc;
+  color: #fff;
+}
+
+.filter-stat-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.filter-stat-row {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr 1fr;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.filter-stat-name {
+  font-size: 0.8rem;
+  opacity: 0.75;
+}
+
+.filter-stat-row input {
+  width: 100%;
+  min-width: 0;
+  padding: 0.3rem 0.4rem;
+  border-radius: 0.4rem;
+  border: 1px solid rgba(128, 128, 128, 0.4);
+  background: transparent;
+  color: inherit;
+  box-sizing: border-box;
+}
+
+.filter-clear {
+  align-self: flex-start;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(128, 128, 128, 0.4);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.filter-clear:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.pokedex-result-count {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  opacity: 0.75;
+}
+
+.pokedex-empty {
+  margin-top: 1.5rem;
+}
+
 .pokedex-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
