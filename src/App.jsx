@@ -1,9 +1,14 @@
+import { Route, Routes } from 'react-router-dom'
+import PokedexGrid from './PokedexGrid'
+import PokemonDetail from './PokemonDetail'
+
 export default function App() {
   return (
     <main className="app">
-      <h1>Pokédex</h1>
-      <p>Welcome! This is a placeholder page.</p>
-      <p>Pokémon data will be loaded from the PokéAPI (pokeapi.co).</p>
+      <Routes>
+        <Route path="/" element={<PokedexGrid />} />
+        <Route path="/pokemon/:id" element={<PokemonDetail />} />
+      </Routes>
     </main>
   )
 }

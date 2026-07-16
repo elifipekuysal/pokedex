@@ -7,17 +7,145 @@
 body {
   margin: 0;
   min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
 }
 
 .app {
-  text-align: center;
   padding: 2rem;
 }
 
-.app h1 {
+.pokedex {
+  max-width: 72rem;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.pokedex h1 {
   margin: 0 0 1rem;
   font-size: 2.5rem;
+}
+
+.pokedex-status {
+  font-size: 1.1rem;
+  opacity: 0.8;
+}
+
+.pokedex-error {
+  color: #b00020;
+}
+
+.pokedex-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .pokedex-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 960px) {
+  .pokedex-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (min-width: 1280px) {
+  .pokedex-grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+
+.pokemon-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 1rem 0.75rem;
+  border: 1px solid rgba(128, 128, 128, 0.3);
+  border-radius: 0.75rem;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pokemon-card:hover,
+.pokemon-card:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.pokemon-card img {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+}
+
+.pokemon-card-sprite-fallback {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: rgba(128, 128, 128, 0.15);
+}
+
+.pokemon-card-dex {
+  font-size: 0.8rem;
+  opacity: 0.6;
+}
+
+.pokemon-card-name {
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.pokemon-card-types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  justify-content: center;
+}
+
+.type-badge {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(128, 128, 128, 0.25);
+}
+
+.pokedex-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.pokedex-pagination button {
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(128, 128, 128, 0.4);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.pokedex-pagination button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.pokemon-detail {
+  max-width: 40rem;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  color: inherit;
 }
