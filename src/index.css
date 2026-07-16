@@ -149,3 +149,144 @@ body {
   margin-bottom: 1.5rem;
   color: inherit;
 }
+
+.pokemon-detail-card {
+  padding: 2rem;
+  border: 1px solid rgba(128, 128, 128, 0.3);
+  border-radius: 1.5rem;
+  background: linear-gradient(180deg, rgba(128, 128, 128, 0.08), transparent 40%);
+}
+
+.pokemon-detail-dex {
+  display: block;
+  font-size: 1rem;
+  font-weight: 600;
+  opacity: 0.6;
+}
+
+.pokemon-detail-sprite {
+  width: 220px;
+  height: 220px;
+  object-fit: contain;
+  margin: 0.5rem auto 0;
+}
+
+.pokemon-detail-name {
+  margin: 0.5rem 0 0.75rem;
+  font-size: 2.25rem;
+  text-transform: capitalize;
+}
+
+.pokemon-detail-types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+.pokemon-detail-types .type-badge {
+  font-size: 0.85rem;
+  padding: 0.3rem 0.9rem;
+}
+
+.pokemon-detail-meta {
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+  margin-bottom: 2rem;
+}
+
+.pokemon-detail-meta > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.pokemon-detail-meta-label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.6;
+}
+
+.pokemon-detail-section {
+  text-align: left;
+  margin-top: 1.75rem;
+}
+
+.pokemon-detail-section h2 {
+  font-size: 1.1rem;
+  margin-bottom: 0.75rem;
+  text-align: center;
+}
+
+.pokemon-detail-abilities {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.pokemon-detail-abilities li {
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(128, 128, 128, 0.15);
+  text-transform: capitalize;
+}
+
+.pokemon-detail-hidden {
+  opacity: 0.6;
+  font-style: italic;
+}
+
+.pokemon-detail-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin: 0;
+}
+
+.pokemon-detail-stat-row {
+  display: grid;
+  grid-template-columns: 5rem 1fr;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.pokemon-detail-stat-row dt {
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+
+.pokemon-detail-stat-row dd {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+}
+
+.pokemon-detail-stat-value {
+  width: 2rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.85rem;
+}
+
+.pokemon-detail-stat-bar {
+  flex: 1;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: rgba(128, 128, 128, 0.2);
+  overflow: hidden;
+}
+
+.pokemon-detail-stat-bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: #4f83cc;
+}
