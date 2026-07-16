@@ -58,6 +58,11 @@ body {
   }
 }
 
+.pokemon-card-wrap {
+  position: relative;
+  display: flex;
+}
+
 .pokemon-card {
   display: flex;
   flex-direction: column;
@@ -68,6 +73,7 @@ body {
   border-radius: 0.75rem;
   text-decoration: none;
   color: inherit;
+  flex: 1;
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
@@ -365,4 +371,191 @@ body {
   justify-content: center;
   gap: 1.5rem;
   margin-top: 0.75rem;
+}
+
+.compare-toggle {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  font-size: 0.65rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid rgba(128, 128, 128, 0.4);
+  background: rgba(255, 255, 255, 0.85);
+  color: #111;
+  cursor: pointer;
+}
+
+.compare-toggle:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.compare-toggle-active {
+  border-color: #4f83cc;
+  background: #4f83cc;
+  color: #fff;
+}
+
+.pokemon-detail .compare-toggle {
+  position: static;
+  display: inline-block;
+  margin: 0 auto 1.5rem;
+  font-size: 0.85rem;
+  padding: 0.45rem 1rem;
+  background: transparent;
+  color: inherit;
+}
+
+.pokemon-detail .compare-toggle-active {
+  background: #4f83cc;
+  color: #fff;
+}
+
+.compare-bar {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: 999px;
+  background: #222;
+  color: #fff;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+  z-index: 10;
+}
+
+.compare-bar-link {
+  color: #fff;
+  font-weight: 600;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  background: #4f83cc;
+  text-decoration: none;
+}
+
+.compare-bar-clear {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: #fff;
+  border-radius: 999px;
+  padding: 0.35rem 0.85rem;
+  cursor: pointer;
+}
+
+.compare-page {
+  max-width: 72rem;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.compare-page h1 {
+  margin: 0 0 1.5rem;
+  font-size: 2rem;
+}
+
+.compare-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 1rem;
+}
+
+.compare-actions button {
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(128, 128, 128, 0.4);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.compare-table-wrap {
+  overflow-x: auto;
+}
+
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+}
+
+.compare-table th,
+.compare-table td {
+  padding: 0.75rem;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.2);
+  vertical-align: middle;
+}
+
+.compare-row-label {
+  min-width: 6rem;
+}
+
+.compare-table tbody th {
+  text-align: left;
+  font-size: 0.85rem;
+  opacity: 0.75;
+  white-space: nowrap;
+}
+
+.compare-col-head {
+  position: relative;
+  min-width: 10rem;
+  padding-top: 2rem;
+}
+
+.compare-col-head img {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+}
+
+.compare-dex {
+  display: block;
+  font-size: 0.8rem;
+  opacity: 0.6;
+}
+
+.compare-name {
+  display: block;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.compare-remove {
+  position: absolute;
+  top: 0.25rem;
+  right: 0.25rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  line-height: 1;
+  border-radius: 50%;
+  border: 1px solid rgba(128, 128, 128, 0.4);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.compare-badge-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  justify-content: center;
+}
+
+.compare-ability-badge {
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(128, 128, 128, 0.15);
+  text-transform: capitalize;
+  font-size: 0.8rem;
+}
+
+.compare-stat-highest {
+  font-weight: 700;
+  color: #4f83cc;
+  background: rgba(79, 131, 204, 0.12);
+  border-radius: 0.4rem;
 }

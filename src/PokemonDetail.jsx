@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { fetchPokemonDetail } from './pokeapi'
 import EvolutionChain from './EvolutionChain'
+import { useCompare } from './CompareContext'
 
 const MAX_STAT = 255
 
@@ -9,6 +10,7 @@ export default function PokemonDetail() {
   const { id } = useParams()
   const [pokemon, setPokemon] = useState(null)
   const [status, setStatus] = useState('loading')
+  const { compareIds, toggleCompare, maxCompare } = useCompare()
 
   useEffect(() => {
     let cancelled = false
@@ -67,6 +69,17 @@ export default function PokemonDetail() {
               </span>
             ))}
           </div>
+
+          <button
+            type="button"
+            className={`compare-toggle${
+              compareIds.includes(pokemon.id) ? ' compare-toggle-active' : ''
+            }`}
+            onClick={() => toggleCompare(pokemon.id)}
+            disabled={!compareIds.includes(pokemon.id) && compareIds.length >= maxCompare}
+          >
+            {compareIds.includes(pokemon.id) ? '✓ In comparison' : '+ Add to comparison'}
+          </button>
 
           <div className="pokemon-detail-meta">
             <div>
