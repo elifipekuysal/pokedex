@@ -10,6 +10,11 @@ function idFromSpeciesUrl(url) {
   return match ? Number(match[1]) : null
 }
 
+function idFromResourceUrl(url) {
+  const match = url.match(/\/(\d+)\/?$/)
+  return match ? Number(match[1]) : null
+}
+
 export async function fetchPokemonPage(limit, offset) {
   const listRes = await fetch(`${BASE_URL}/pokemon?limit=${limit}&offset=${offset}`)
   if (!listRes.ok) {
@@ -43,6 +48,124 @@ export async function fetchPokemonPage(limit, offset) {
     pokemon: results,
     total: listData.count,
   }
+}
+
+export async function fetchFilterOptions() {
+  const [typesRes, generationsRes, abilitiesRes] = await Promise.all([
+    fetch(`${BASE_URL}/type?limit=30`),
+    fetch(`${BASE_URL}/generation?limit=30`),
+    fetch(`${BASE_URL}/ability?limit=500`),
+  ])
+  if (!typesRes.ok || !generationsRes.ok || !abilitiesRes.ok) {
+    throw new Error('Failed to fetch filter options')
+  }
+  const [typesData, generationsData, abilitiesData] = await Promise.all([
+    typesRes.json(),
+    generationsRes.json(),
+    abilitiesRes.json(),
+  ])
+
+  const types = typesData.results
+    .map((t) => t.name)
+    .filter((name) => name !== 'unknown' && name !== 'shadow')
+    .sort()
+
+  const generations = generationsData.results
+    .map((g) => ({ name: g.name, id: idFromResourceUrl(g.url) }))
+    .sort((a, b) => a.id - b.id)
+
+  const abilities = abilitiesData.results.map((a) => a.name).sort()
+
+  return { types, generations, abilities }
+}
+
+async function fetchIdsForType(type) {
+  const res = await fetch(`${BASE_URL}/type/${type}`)
+  if (!res.ok) throw new Error(`Failed to fetch type ${type} (${res.status})`)
+  const data = await res.json()
+  return new Set(data.pokemon.map((p) => idFromUrl(p.pokemon.url)).filter(Boolean))
+}
+
+async function fetchIdsForGeneration(generation) {
+  const res = await fetch(`${BASE_URL}/generation/${generation}`)
+  if (!res.ok) throw new Error(`Failed to fetch generation ${generation} (${res.status})`)
+  const data = await res.json()
+  return new Set(data.pokemon_species.map((s) => idFromSpeciesUrl(s.url)).filter(Boolean))
+}
+
+async function fetchIdsForAbility(ability) {
+  const res = await fetch(`${BASE_URL}/ability/${ability}`)
+  if (!res.ok) throw new Error(`Failed to fetch ability ${ability} (${res.status})`)
+  const data = await res.json()
+  return new Set(data.pokemon.map((p) => idFromUrl(p.pokemon.url)).filter(Boolean))
+}
+
+function intersectIdSets(sets) {
+  if (sets.length === 0) return null
+  return sets.reduce((acc, set) => {
+    if (acc === null) return set
+    const result = new Set()
+    for (const id of set) {
+      if (acc.has(id)) result.add(id)
+    }
+    return result
+  }, null)
+}
+
+export async function fetchPokemonByFilters({
+  types = [],
+  generation = null,
+  ability = null,
+  statTotalMin = null,
+  statTotalMax = null,
+}) {
+  const idSetPromises = [
+    ...types.map((type) => fetchIdsForType(type)),
+    ...(generation ? [fetchIdsForGeneration(generation)] : []),
+    ...(ability ? [fetchIdsForAbility(ability)] : []),
+  ]
+
+  const idSets = await Promise.all(idSetPromises)
+  const intersected = intersectIdSets(idSets)
+
+  let candidateIds
+  if (intersected !== null) {
+    candidateIds = [...intersected].sort((a, b) => a - b)
+  } else {
+    const listRes = await fetch(`${BASE_URL}/pokemon?limit=100000`)
+    if (!listRes.ok) {
+      throw new Error(`Failed to fetch Pokémon list (${listRes.status})`)
+    }
+    const listData = await listRes.json()
+    candidateIds = listData.results
+      .map((entry) => idFromUrl(entry.url))
+      .filter(Boolean)
+      .sort((a, b) => a - b)
+  }
+
+  const details = await Promise.all(
+    candidateIds.map(async (id) => {
+      const res = await fetch(`${BASE_URL}/pokemon/${id}`)
+      if (!res.ok) return null
+      const detail = await res.json()
+      const statTotal = detail.stats.reduce((sum, s) => sum + s.base_stat, 0)
+      return {
+        id: detail.id,
+        name: detail.name,
+        sprite:
+          detail.sprites?.other?.['official-artwork']?.front_default ??
+          detail.sprites?.front_default ??
+          null,
+        types: detail.types.sort((a, b) => a.slot - b.slot).map((t) => t.type.name),
+        statTotal,
+      }
+    })
+  )
+
+  return details
+    .filter(Boolean)
+    .filter((p) => statTotalMin == null || p.statTotal >= statTotalMin)
+    .filter((p) => statTotalMax == null || p.statTotal <= statTotalMax)
 }
 
 const STAT_LABELS = {
