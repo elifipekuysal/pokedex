@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { fetchPokemonDetail } from './pokeapi'
+import EvolutionChain from './EvolutionChain'
 
 const MAX_STAT = 255
 
@@ -109,6 +110,8 @@ export default function PokemonDetail() {
               ))}
             </dl>
           </section>
+
+          <EvolutionChain pokemonId={pokemon.id} />
         </div>
       )}
     </div>

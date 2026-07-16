@@ -290,3 +290,79 @@ body {
   border-radius: 999px;
   background: #4f83cc;
 }
+
+.evolution-empty {
+  text-align: center;
+  opacity: 0.75;
+}
+
+.evolution-chain {
+  display: flex;
+  justify-content: center;
+}
+
+.evolution-node-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.evolution-trigger {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  opacity: 0.7;
+  text-align: center;
+}
+
+.evolution-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.75rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(128, 128, 128, 0.3);
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.evolution-node:hover,
+.evolution-node:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.evolution-node-current {
+  border-color: #4f83cc;
+  box-shadow: 0 0 0 2px rgba(79, 131, 204, 0.4);
+}
+
+.evolution-node img {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+}
+
+.evolution-node-sprite-fallback {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: rgba(128, 128, 128, 0.15);
+}
+
+.evolution-node-name {
+  font-size: 0.85rem;
+  text-transform: capitalize;
+}
+
+.evolution-children {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 0.75rem;
+}
